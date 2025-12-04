@@ -1,0 +1,118 @@
+<div class="contact-container">
+  <div class="header-section">
+    <h1>Contactez-nous</h1>
+    <p>Nous sommes là pour répondre à vos questions</p>
+  </div>
+
+  <div class="content-grid">
+    <div class="form-section">
+      <div class="success-alert" *ngIf="showSuccess">
+        ✅ Message envoyé avec succès! Nous vous répondrons bientôt.
+      </div>
+
+      <div class="error-alert" *ngIf="showError">
+        ❌ Veuillez remplir tous les champs obligatoires.
+      </div>
+
+      <div class="form-group">
+        <label>Nom complet *</label>
+        <input 
+          type="text" 
+          [(ngModel)]="contactForm.name"
+          placeholder="Votre nom"
+          class="form-control">
+      </div>
+
+      <div class="form-group">
+        <label>Email *</label>
+        <input 
+          type="email" 
+          [(ngModel)]="contactForm.email"
+          placeholder="votre@email.com"
+          class="form-control">
+      </div>
+
+      <div class="form-group">
+        <label>Sujet</label>
+        <input 
+          type="text" 
+          [(ngModel)]="contactForm.subject"
+          placeholder="Sujet de votre message"
+          class="form-control">
+      </div>
+
+      <div class="form-group">
+        <label>Message *</label>
+        <textarea 
+          [(ngModel)]="contactForm.message"
+          placeholder="Écrivez votre message ici..."
+          rows="6"
+          class="form-control">
+        </textarea>
+      </div>
+
+      <div class="button-group">
+        <button class="btn btn-primary" (click)="submitForm()">
+          📤 Envoyer le message
+        </button>
+        <button class="btn btn-secondary" (click)="resetForm()">
+          🔄 Réinitialiser
+        </button>
+      </div>
+    </div>
+
+    <div class="info-section">
+      <div class="info-card">
+        <h3>Informations de contact</h3>
+        <div class="contact-items">
+          <div class="contact-item" *ngFor="let info of contactInfo">
+            <div class="item-icon">{{ info.icon }}</div>
+            <div class="item-content">
+              <div class="item-title">{{ info.title }}</div>
+              <a 
+                *ngIf="info.link; else noLink" 
+                [href]="info.link" 
+                class="item-value">
+                {{ info.value }}
+              </a>
+              <ng-template #noLink>
+                <div class="item-value">{{ info.value }}</div>
+              </ng-template>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="social-card">
+        <h3>Suivez-nous</h3>
+        <div class="social-links">
+          <a 
+            *ngFor="let social of socialLinks" 
+            [href]="social.url" 
+            class="social-link"
+            [title]="social.name">
+            {{ social.icon }}
+          </a>
+        </div>
+      </div>
+
+      <div class="hours-card">
+        <h3>⏰ Horaires</h3>
+        <div class="hours-list">
+          <div class="hour-item">
+            <span class="day">Lundi - Vendredi</span>
+            <span class="time">9h00 - 18h00</span>
+          </div>
+          <div class="hour-item">
+            <span class="day">Samedi</span>
+            <span class="time">10h00 - 14h00</span>
+          </div>
+          <div class="hour-item">
+            <span class="day">Dimanche</span>
+            <span class="time">Fermé</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

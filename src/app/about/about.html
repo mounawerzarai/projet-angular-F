@@ -1,0 +1,67 @@
+<div class="about-container">
+  <div class="hero-section">
+    <div class="hero-content">
+      <h1>À propos de TaskManager</h1>
+      <p class="hero-description">
+        Une application de gestion de tâches simple et efficace, 
+        développée avec Angular pour vous aider à rester organisé.
+      </p>
+      <div class="version-badge">
+        Version {{ appVersion }} - {{ releaseDate }}
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <h2 class="section-title">🎯 Notre Mission</h2>
+    <div class="mission-card">
+      <p>
+        Notre mission est de simplifier la gestion quotidienne des tâches 
+        en offrant une plateforme intuitive, rapide et accessible à tous. 
+        Nous croyons que la productivité ne devrait pas être compliquée.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">✨ Fonctionnalités Principales</h2>
+    <div class="features-grid">
+      <div class="feature-card" *ngFor="let feature of features">
+        <div class="feature-icon">{{ feature.icon }}</div>
+        <h3>{{ feature.title }}</h3>
+        <p>{{ feature.description }}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">🛠️ Technologies Utilisées</h2>
+    <div class="tech-grid">
+      <div class="tech-card" *ngFor="let tech of technologies">
+        <div class="tech-name">{{ tech.name }}</div>
+        <div class="tech-version">{{ tech.version }}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">👥 Notre Équipe</h2>
+    <div class="team-grid">
+      <div class="team-card" *ngFor="let member of teamMembers">
+        <div class="member-avatar">{{ member.avatar }}</div>
+        <h3>{{ member.name }}</h3>
+        <p>{{ member.role }}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact-section">
+    <div class="contact-card">
+      <h2>📬 Contactez-nous</h2>
+      <p>Vous avez des questions ou des suggestions ?</p>
+      <a routerLink="/contact" class="contact-btn">
+        Nous contacter
+      </a>
+    </div>
+  </section>
+</div>

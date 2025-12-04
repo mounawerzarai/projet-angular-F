@@ -1,0 +1,75 @@
+<div class="add-task-container">
+  <div class="form-card">
+    <h1>Nouvelle Tâche</h1>
+    <p class="subtitle">Créez une nouvelle tâche à accomplir</p>
+
+    <div class="success-message" *ngIf="showSuccess">
+      ✅ Tâche ajoutée avec succès!
+    </div>
+
+    <div class="form-group">
+      <label for="title">Titre de la tâche *</label>
+      <input 
+        type="text" 
+        id="title"
+        [(ngModel)]="taskTitle"
+        placeholder="Ex: Terminer le projet Angular"
+        class="form-input"
+        required>
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description (optionnel)</label>
+      <textarea 
+        id="description"
+        [(ngModel)]="taskDescription"
+        placeholder="Ajoutez des détails sur cette tâche..."
+        rows="4"
+        class="form-textarea">
+      </textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="priority">Priorité</label>
+      <select 
+        id="priority"
+        [(ngModel)]="priority"
+        class="form-select">
+        <option value="low">Basse</option>
+        <option value="medium">Moyenne</option>
+        <option value="high">Haute</option>
+      </select>
+    </div>
+
+    <div class="priority-indicator">
+      <span class="label">Priorité sélectionnée:</span>
+      <span class="badge" [class]="'priority-' + priority">
+        {{ priority === 'low' ? 'Basse' : priority === 'medium' ? 'Moyenne' : 'Haute' }}
+      </span>
+    </div>
+
+    <div class="button-group">
+      <button 
+        class="btn btn-primary" 
+        (click)="addTask()"
+        [disabled]="!taskTitle.trim()">
+        ➕ Ajouter la tâche
+      </button>
+      <button 
+        class="btn btn-secondary" 
+        (click)="cancel()">
+        Annuler
+      </button>
+    </div>
+  </div>
+
+  <div class="tips-card">
+    <h3>💡 Conseils</h3>
+    <ul>
+      <li>Utilisez des titres clairs et concis</li>
+      <li>Ajoutez une description pour plus de détails</li>
+      <li>Définissez la priorité selon l'urgence</li>
+      <li>Décomposez les grandes tâches en sous-tâches</li>
+    </ul>
+  </div>
+</div>

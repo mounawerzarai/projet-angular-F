@@ -1,0 +1,41 @@
+<div class="home-container">
+  <div class="hero-section">
+    <h1>Bienvenue dans TaskManager</h1>
+    <p>Gérez vos tâches efficacement avec notre application simple</p>
+  </div>
+
+  <div class="features-grid">
+    <div class="feature-card" (click)="navigateTo('/tasks')">
+      <div class="icon">📋</div>
+      <h3>Mes Tâches</h3>
+      <p>Consultez et gérez toutes vos tâches</p>
+    </div>
+
+    <div class="feature-card" (click)="navigateTo('/add')">
+      <div class="icon">➕</div>
+      <h3>Ajouter</h3>
+      <p>Créez de nouvelles tâches rapidement</p>
+    </div>
+
+    <div class="feature-card" (click)="navigateTo('/about')">
+      <div class="icon">ℹ️</div>
+      <h3>À propos</h3>
+      <p>Découvrez notre application</p>
+    </div>
+  </div>
+
+  <div class="stats-section">
+    <div class="stat-item">
+      <h2>Simple</h2>
+      <p>Interface intuitive</p>
+    </div>
+    <div class="stat-item">
+      <h2>Rapide</h2>
+      <p>Performant et léger</p>
+    </div>
+    <div class="stat-item">
+      <h2>Efficace</h2>
+      <p>Organisez votre travail</p>
+    </div>
+  </div>
+</div>

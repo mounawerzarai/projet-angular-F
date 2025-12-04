@@ -1,0 +1,54 @@
+<div class="tasks-container">
+  <div class="header">
+    <h1>Mes Tâches</h1>
+    <div class="stats">
+      <span class="stat">Total: {{ tasks.length }}</span>
+      <span class="stat active">Actives: {{ activeCount }}</span>
+      <span class="stat completed">Complétées: {{ completedCount }}</span>
+    </div>
+  </div>
+
+  <div class="filters">
+    <button 
+      [class.active]="filterType === 'all'" 
+      (click)="setFilter('all')">
+      Toutes
+    </button>
+    <button 
+      [class.active]="filterType === 'active'" 
+      (click)="setFilter('active')">
+      Actives
+    </button>
+    <button 
+      [class.active]="filterType === 'completed'" 
+      (click)="setFilter('completed')">
+      Complétées
+    </button>
+  </div>
+
+  <div class="tasks-list" *ngIf="filteredTasks.length > 0">
+    <div class="task-item" *ngFor="let task of filteredTasks" 
+         [class.completed]="task.completed">
+      <input 
+        type="checkbox" 
+        [checked]="task.completed"
+        (change)="toggleTask(task.id)"
+        class="task-checkbox">
+      
+      <div class="task-content">
+        <span class="task-title">{{ task.title }}</span>
+        <span class="task-date">{{ task.createdAt }}</span>
+      </div>
+      
+      <button class="delete-btn" (click)="deleteTask(task.id)">
+        🗑️
+      </button>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="filteredTasks.length === 0">
+    <div class="empty-icon">📝</div>
+    <p>Aucune tâche à afficher</p>
+    <a routerLink="/add" class="add-link">Créer une nouvelle tâche</a>
+  </div>
+</div>
